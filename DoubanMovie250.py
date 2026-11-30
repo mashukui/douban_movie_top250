@@ -101,6 +101,6 @@ if __name__ == "__main__":
 		page_url = 'https://movie.douban.com/top250?start={}'.format(str(i * 25))
 		print('开始爬取第{}页，地址是:{}'.format(str(i + 1), page_url))
 		get_movie_info(page_url, headers)
-		sleep(2)  # 等待1秒(防止反爬)
+		sleep(2)  # 等待2秒(防止反爬)
 	# 保存到csv文件
 	save_to_csv(csv_name="MovieDouban250.csv")

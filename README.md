@@ -2,9 +2,25 @@
 
 > 用 Python 爬取豆瓣电影 TOP250 榜单：250 部电影、9 个字段，一键导出 CSV。
 
+> *A Python scraper for Douban Movie Top 250 — 250 movies × 9 fields, exported to CSV.*
+
 [![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/mashukui/douban_movie_top250?style=social)](https://github.com/mashukui/douban_movie_top250/stargazers)
+
+如果这个项目对你有帮助，欢迎点个 ⭐️ **Star** 支持一下，这是我持续更新的动力。
+
+## 目录
+
+- [项目简介](#项目简介)
+- [视频讲解](#视频讲解)
+- [快速开始](#快速开始)
+- [数据说明](#数据说明)
+- [项目结构](#项目结构)
+- [核心代码讲解](#核心代码讲解)
+- [免责声明](#免责声明)
+- [更新记录](#更新记录)
+- [作者](#作者)
 
 ## 项目简介
 
@@ -16,12 +32,22 @@
 
 ![豆瓣电影TOP250页面](static/screenshot-douban-top250.png)
 
+## 视频讲解
+
+本人录制的代码讲解视频，不想看代码的话可以直接跟着视频走：
+
+[![点击封面观看完整讲解视频](static/cover.png)](https://www.bilibili.com/video/BV1Fq4y117JB/)
+
+> 📺 **B 站观看**：<https://www.bilibili.com/video/BV1Fq4y117JB/>（UP 主：[@马哥python说](https://space.bilibili.com/438486155)）
+
 ## 快速开始
+
+**环境要求**：Python 3.8 及以上
 
 安装依赖：
 
 ```bash
-pip install requests beautifulsoup4 pandas
+pip install -r requirements.txt
 ```
 
 运行爬虫：
@@ -30,11 +56,15 @@ pip install requests beautifulsoup4 pandas
 python DoubanMovie250.py
 ```
 
+运行期间终端会打印每一页的抓取进度，**共 10 页 × 每页 25 条 = 250 条**，页间隔 2 秒（防反爬），全程约 20~30 秒。
+
 运行结束后，当前目录下会生成 `MovieDouban250.csv`：
 
 ![爬取结果数据](static/screenshot-result-csv.png)
 
 ## 数据说明
+
+数据采集于 **2023 年 6 月**，为固定快照，不会随豆瓣榜单变化自动更新。
 
 共 **250 条**记录，包含 9 个字段：
 
@@ -50,18 +80,26 @@ python DoubanMovie250.py
 | 国家 | 制片国家/地区 | 美国 |
 | 类型 | 题材类型 | 犯罪 剧情 |
 
+> 📌 **关于 CSV 的两个细节**
+>
+> - 第一列是 pandas 默认写出的**索引列**（`0, 1, 2...`），表头为空。用 pandas 读回时需要加 `index_col=0`，否则会多出一列 `Unnamed: 0`
+> - 文件编码为 **UTF-8 with BOM**，用 Excel 双击打开不会乱码；用 Python 读取时建议指定 `encoding='utf-8-sig'`
+
 ## 项目结构
 
 ```
 .
 ├── DoubanMovie250.py              # 爬虫主程序
 ├── MovieDouban250.csv             # 爬取结果（250 行数据）
+├── requirements.txt               # 依赖清单
 ├── static/                        # README 配图
 ├── LICENSE
 └── README.md
 ```
 
 ## 核心代码讲解
+
+完整代码见仓库根目录的 [`DoubanMovie250.py`](./DoubanMovie250.py)，下面只挑核心逻辑讲解。
 
 首先，导入需要用到的库：
 
@@ -143,21 +181,19 @@ def save_to_csv(csv_name):
 
 这样，爬取的数据就持久化保存下来了。
 
-## 视频讲解
-
-本人录制的代码讲解视频：
-
-[![点击封面观看完整讲解视频](static/cover.png)](https://www.bilibili.com/video/BV1Fq4y117JB/)
-
-> 📺 **B 站观看**：<https://www.bilibili.com/video/BV1Fq4y117JB/>（UP 主：[@马哥python说](https://space.bilibili.com/438486155)）
-
 ## 免责声明
 
 本项目仅用于 **Python 爬虫技术的学习与交流**，请勿用于商业用途。
 
-- 请遵守目标网站的 `robots` 协议与用户协议，合理控制请求频率
-- 爬取所得数据的版权归豆瓣及相应权利人所有，请勿二次分发
+- 脚本已做基础限速：**每次翻页间隔 2 秒，单次运行仅发起 10 次请求**，请勿把间隔改小或增加抓取页数
+- 请遵守目标网站的 `robots` 协议与用户协议，不要绕过任何反爬机制
+- 爬取所得数据的版权归豆瓣及相应权利人所有，请勿二次分发或商用
 - 使用本项目产生的任何后果由使用者自行承担
+
+## 更新记录
+
+- **2026-11-30**：重构 README 结构，新增依赖清单、数据说明与目录；修复公众号二维码破图；3 张外链截图迁移至仓库内
+- **2023-06**：首发版本，完成豆瓣电影 TOP250 数据爬取
 
 ## 作者
 
