@@ -84,11 +84,15 @@ def save_to_csv(csv_name):
 这样，爬取的数据就持久化保存下来了。
 
 # 三、同步视频
-代码讲解视频：[【python爬虫】利用python爬虫爬取豆瓣电影TOP250的数据！](https://www.zhihu.com/zvideo/1465578220191592448)
+
+本人录制的代码讲解视频：
+
+[![点击封面观看完整讲解视频](static/cover.png)](https://www.zhihu.com/zvideo/1465578220191592448)
+
 ​
 # 四、作者声明
 
-本源码首发公众号“**老男孩的平凡之路**”，后台回复“**豆瓣电影250**”免费即可获取。![二维码-公众号放底部](https://github.com/user-attachments/assets/74c114a1-bc14-4561-8c79-7c7290c960f2)
+本源码首发公众号“**老男孩的平凡之路**”，后台回复“**豆瓣电影250**”免费即可获取。![二维码-公众号放底部](https://github.com/mashukui/mashukui/blob/main/wechat2.png)
 ______
 源码免费开源。如有帮助，请给项目点个star⭐️，或直接打赏作者❤️，感谢您的支持！
 <table>
