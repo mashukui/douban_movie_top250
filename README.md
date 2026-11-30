@@ -87,7 +87,10 @@ def save_to_csv(csv_name):
 
 本人录制的代码讲解视频：
 
-[![点击封面观看完整讲解视频](static/cover.png)](https://www.zhihu.com/zvideo/1465578220191592448)
+[![点击封面观看完整讲解视频](static/cover.png)](https://www.bilibili.com/video/BV1Fq4y117JB/)
+
+> 📺 **B站观看**：<https://www.bilibili.com/video/BV1Fq4y117JB/> （UP主：[@马哥python说](https://space.bilibili.com/438486155)）
+
 
 ​
 # 四、作者声明
