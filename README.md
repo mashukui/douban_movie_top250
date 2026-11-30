@@ -89,10 +89,21 @@ def save_to_csv(csv_name):
 # 四、作者声明
 
 本源码首发公众号“**老男孩的平凡之路**”，后台回复“**豆瓣电影250**”免费即可获取。![二维码-公众号放底部](https://github.com/user-attachments/assets/74c114a1-bc14-4561-8c79-7c7290c960f2)
-
-源码免费开源。如对你有帮助，请给项目点个star✨，或者打赏作者。
-
-用户的支持将是我持续创作的最大动力！<img width="1528" height="918" alt="收款码v2" src="https://github.com/user-attachments/assets/0dab2a08-d7e0-4cc7-af5d-bd197107fb2a" />
+______
+源码免费开源。如有帮助，请给项目点个star⭐️，或直接打赏作者❤️，感谢您的支持！
+<table>
+<thead>
+<tr>
+<th align="center">微信(WeChat)</th>
+<th align="center">支付宝(Alipay)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><img src="./static/skm_wechat.png" alt="skm_wechat" height="200" width="200"></td>
+<td align="center"><img src="./static/skm_alipay.png" alt="skm_alipay" height="200" width="200"></td>
+</tr>
+</tbody>
+</table>
 
 
 ____
